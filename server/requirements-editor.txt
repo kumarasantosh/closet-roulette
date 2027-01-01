@@ -1,0 +1,13 @@
+# PyTorch/CUDA supplied by the Docker base. No model repository code is executed.
+diffusers==0.41.0
+transformers==5.20.1
+accelerate==1.15.0
+fastapi==0.146.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+pillow==12.3.0
+pillow-heif==1.8.1
+numpy==2.2.6
+pydantic==2.14.1
+sentencepiece==0.2.1
+protobuf==6.33.0

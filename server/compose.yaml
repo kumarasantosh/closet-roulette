@@ -1,0 +1,19 @@
+services:
+  ml:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CR_TOKEN: ${CR_TOKEN:?Set a private CR_TOKEN in your environment}
+      CR_ALLOWED_ORIGINS: ${CR_ALLOWED_ORIGINS:-http://localhost:8090}
+      CR_ALLOW_REMOTE_CODE: "0"
+      CR_MODELS: auto
+      CR_SEGMENTATION: product
+    volumes:
+      - model-cache:/models
+    # Inference shares one process/model cache. Bound CPU upload concurrency.
+    command: ["python", "serve.py"]
+    init: true
+volumes:
+  model-cache:

@@ -1,0 +1,145 @@
+{
+  "expo": {
+    "name": "Closet Roulette",
+    "slug": "closet-roulette",
+    "version": "1.0.0",
+    "scheme": "closetroulette",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFFDF9",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.closetroulette.app",
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "NSLocationWhenInUseUsageDescription": "Closet Roulette uses your city to read the weather for today's outfit.",
+        "NSCameraUsageDescription": "Take photos of your clothes to add them to your closet.",
+        "NSPhotoLibraryUsageDescription": "Pick photos of your clothes to add them to your closet."
+      }
+    },
+    "android": {
+      "package": "com.closetroulette.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC42E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFDF9",
+          "dark": {
+            "backgroundColor": "#FFFDF9"
+          },
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 144
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Closet Roulette uses your city to read the weather for today's outfit."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick photos of your clothes to add them to your closet.",
+          "cameraPermission": "Take photos of your clothes to add them to your closet."
+        }
+      ],
+      "expo-notifications",
+      "expo-asset",
+      "./plugins/withHighRefreshRate",
+      [
+        "expo-widgets",
+        {
+          "groupIdentifier": "group.com.closetroulette.app",
+          "widgets": [
+            {
+              "name": "TodayWidget",
+              "displayName": "Today's pick",
+              "description": "Your outfit for today, with the weather.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "widgets/TodayWidget.tsx"
+              }
+            }
+          ]
+        }
+      ],
+      "expo-image",
+      "expo-status-bar",
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Sunny",
+            "ios": "./assets/icons/sunny.png",
+            "android": {
+              "foregroundImage": "./assets/icons/sunny-foreground.png",
+              "backgroundColor": "#FFC42E",
+              "monochromeImage": "./assets/icons/sunny-monochrome.png"
+            }
+          },
+          {
+            "name": "Rain",
+            "ios": "./assets/icons/rain.png",
+            "android": {
+              "foregroundImage": "./assets/icons/rain-foreground.png",
+              "backgroundColor": "#FFC42E",
+              "monochromeImage": "./assets/icons/rain-monochrome.png"
+            }
+          },
+          {
+            "name": "Scarf",
+            "ios": "./assets/icons/scarf.png",
+            "android": {
+              "foregroundImage": "./assets/icons/scarf-foreground.png",
+              "backgroundColor": "#FFC42E",
+              "monochromeImage": "./assets/icons/scarf-monochrome.png"
+            }
+          },
+          {
+            "name": "Winter",
+            "ios": "./assets/icons/winter.png",
+            "android": {
+              "foregroundImage": "./assets/icons/winter-foreground.png",
+              "backgroundColor": "#FFC42E",
+              "monochromeImage": "./assets/icons/winter-monochrome.png"
+            }
+          }
+        ]
+      ],
+      "./plugins/withQuotedBundleScript",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

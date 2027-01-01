@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ClosetVisionModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.closetvision.ClosetVisionModule"]
+  }
+}

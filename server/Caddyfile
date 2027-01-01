@@ -1,0 +1,10 @@
+{$ML_DOMAIN} {
+    request_body {
+        max_size 13MB
+    }
+    reverse_proxy ml:8000 {
+        transport http {
+            response_header_timeout 180s
+        }
+    }
+}

@@ -1,0 +1,43 @@
+# Merge with compose.yaml. One private NVIDIA worker; only the HTTPS gateway is public.
+services:
+  ml:
+    environment:
+      CR_EDITOR_URL: http://editor:8001
+      CR_EDITOR_TOKEN: ${CR_EDITOR_TOKEN:?Generate private worker token}
+    depends_on:
+      editor:
+        condition: service_healthy
+  editor:
+    build:
+      context: .
+      dockerfile: Dockerfile.editor
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 5m
+    gpus: all
+    environment:
+      CR_EDITOR_TOKEN: ${CR_EDITOR_TOKEN:?Generate private worker token}
+      CR_EDITOR_CPU_OFFLOAD: ${CR_EDITOR_CPU_OFFLOAD:-0}
+    volumes:
+      - editor-model-cache:/models
+      - editor-jobs:/data
+    # Do not expose this port publicly; the ML API proxies authenticated requests.
+    expose: ["8001"]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      ML_DOMAIN: ${ML_DOMAIN:?Set the public ML hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - https-data:/data
+      - https-config:/config
+    depends_on:
+      ml:
+        condition: service_healthy
+volumes:
+  editor-model-cache:
+  editor-jobs:
+  https-data:
+  https-config:
